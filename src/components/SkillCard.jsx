@@ -13,18 +13,22 @@ export default function SkillCard({ skill }) {
         </div>
         <h3>{skill.name}</h3>
         <p>{skill.description}</p>
-        <a
-          className="skill-learn-link"
-          href={skill.learningUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Learn ${skill.name} online (opens in a new tab)`}
-        >
-          Start learning <span aria-hidden="true">↗</span>
-        </a>
+        {skill.isCommunity ? (
+          <span className="skill-learn-link">Shared by a community member</span>
+        ) : (
+          <a
+            className="skill-learn-link"
+            href={skill.learningUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Learn ${skill.name} online (opens in a new tab)`}
+          >
+            Start learning <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <div className="skill-mentor">
           <span className={`mentor-avatar mentor-${skill.color}`} aria-hidden="true">{skill.initials}</span>
-          <span>Learn with <strong>{skill.mentor}</strong></span>
+          <span>{skill.isCommunity ? 'Offered by' : 'Learn with'} <strong>{skill.mentor}</strong></span>
           <span className="mentor-online" title="Available to connect" />
         </div>
       </div>

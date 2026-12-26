@@ -30,7 +30,7 @@ export default function SkillForm({ onSaveProfile }) {
       return;
     }
     setForm(emptyForm);
-    setMessage(`You're on the list, ${result.name}! We'll be in touch when your next great swap comes along.`);
+    setMessage(`${result.name}, your skill "${form.teach.trim()}" is now listed in Explore skills on this browser.`);
   }
 
   return (

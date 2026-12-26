@@ -31,19 +31,38 @@ export default function App() {
     }
   }, []);
 
+  const allSkills = useMemo(
+    () => [
+      ...starterSkills,
+      ...profiles.map((profile) => ({
+        id: `community-${profile.id}`,
+        name: profile.teach,
+        category: 'Community',
+        description: `Also looking to learn: ${profile.learn}.`,
+        mentor: profile.name,
+        initials: profile.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'S',
+        color: 'mint',
+        icon: '✳',
+        level: 'Community swap',
+        isCommunity: true,
+      })),
+    ],
+    [profiles],
+  );
+
   const categories = useMemo(
-    () => [...new Set(starterSkills.map((skill) => skill.category))],
-    [],
+    () => [...new Set(allSkills.map((skill) => skill.category))],
+    [allSkills],
   );
 
   const filteredSkills = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
-    return starterSkills.filter((skill) => {
+    return allSkills.filter((skill) => {
       const matchesSearch = skill.name.toLowerCase().includes(normalizedSearch);
       const matchesCategory = category === 'All skills' || skill.category === category;
       return matchesSearch && matchesCategory;
     });
-  }, [search, category]);
+  }, [allSkills, search, category]);
 
   function saveProfile(profile) {
     try {

@@ -26,6 +26,7 @@ Vite writes production files to `dist/`. Upload the contents of that folder to a
 - Skill cards with name, category, description, and mentor
 - Free learning-resource link for every skill card
 - Search by skill name and filter by category, including an empty state
+- Skills submitted through the form appear in Explore skills and are saved in the current browser
 - Required name, email, teaching-skill, and learning-skill fields, plus optional learning format and availability
 - Browser validation and a success or storage-error message
 - Student profiles saved under `skillswap-students` in LocalStorage
